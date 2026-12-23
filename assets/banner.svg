@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="200" viewBox="0 0 1280 200" role="img" aria-label="Data Cleaning Template">
-  <rect x="0.5" y="0.5" width="1279" height="199" rx="8" fill="#FFFFFF" stroke="#D0D7DE"/>
-  <text x="64" y="96" fill="#1F2328" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="36" font-weight="500">Data Cleaning Template</text>
-  <text x="64" y="140" fill="#6B7280" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="19">Python · pandas  ·  Reusable 10-step cleaning workflow with a quality report</text>
-  <text x="1216" y="140" text-anchor="end" fill="#6B7280" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="16">Julio Carneiro</text>
-</svg>

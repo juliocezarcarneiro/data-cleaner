@@ -71,7 +71,6 @@ data-cleaning-template/
 │   └── data_cleaning_template.ipynb
 ├── reports/
 │   └── data_quality_summary.csv  # before/after quality report
-└── assets/                       # banner
 ```
 
 Demo data source: Wikipedia, "List of highest-grossing concert tours" (CC BY-SA).
