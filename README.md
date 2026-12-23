@@ -1,5 +1,3 @@
-![Data Cleaning Template](assets/banner.svg)
-
 # Data Cleaning Template
 
 A reusable pandas workflow that turns a messy table into analysis-ready data in 10 documented steps, and leaves a before/after quality report every time it runs.
