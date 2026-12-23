@@ -69,8 +69,8 @@ data-cleaning-template/
 │   └── cleaned_data.xlsx         # cleaned output for Excel users
 ├── notebooks/
 │   └── data_cleaning_template.ipynb
-├── reports/
-│   └── data_quality_summary.csv  # before/after quality report
+└── reports/
+    └── data_quality_summary.csv  # before/after quality report
 ```
 
 Demo data source: Wikipedia, "List of highest-grossing concert tours" (CC BY-SA).
