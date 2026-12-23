@@ -39,6 +39,8 @@ The demo uses a 20-row table of the highest-grossing concert tours, chosen becau
 | Text columns | 9 | 5 |
 | Duplicate rows | 0 | 0 |
 
+![One run took missing cells from 25 to 2](images/story/missing-cells-before-after.png)
+
 The 2 remaining missing values are in `Actual_gross`, where the source value could not be read as a number. They are left blank on purpose rather than guessed, and flagged for review.
 
 The report is saved to [`reports/data_quality_summary.csv`](reports/data_quality_summary.csv).
