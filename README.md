@@ -2,9 +2,9 @@
 
 # Data Cleaning Template
 
-**A reusable pandas workflow that turns a messy table into analysis-ready data in 10 documented steps, and leaves a before/after quality report every time it runs.**
+A reusable pandas workflow that turns a messy table into analysis-ready data in 10 documented steps, and leaves a before/after quality report every time it runs.
 
-![Python](https://img.shields.io/badge/Python-1F4E79?style=flat-square&logo=python&logoColor=white) ![pandas](https://img.shields.io/badge/pandas-1F4E79?style=flat-square&logo=pandas&logoColor=white) ![Jupyter](https://img.shields.io/badge/Jupyter-1F4E79?style=flat-square&logo=jupyter&logoColor=white) ![Data Quality](https://img.shields.io/badge/Data_Quality-1F4E79?style=flat-square)
+<sub>Python · pandas · Jupyter · Data Quality</sub>
 
 ---
 
@@ -59,7 +59,7 @@ jupyter notebook notebooks/data_cleaning_template.ipynb
 3. Write your own reason next to each missing-value rule.
 4. Run all cells. Check `reports/data_quality_summary.csv` before you use the output.
 
-**Good practice:** never overwrite `data/dirty-data-original.csv`; version cleaned outputs instead of replacing them.
+Good practice: never overwrite `data/dirty-data-original.csv`; version cleaned outputs instead of replacing them.
 
 ## Folder structure
 
@@ -76,9 +76,9 @@ data-cleaning-template/
 └── assets/                       # banner
 ```
 
-**Demo data source:** Wikipedia, "List of highest-grossing concert tours" (CC BY-SA).
+Demo data source: Wikipedia, "List of highest-grossing concert tours" (CC BY-SA).
 
 ## Contact
 
-**Julio Carneiro** · Data Analyst · Toronto, ON
+Julio Carneiro · Data Analyst · Toronto, ON
 [LinkedIn](https://www.linkedin.com/in/juliocezarcarneiro/) · [Portfolio](https://github.com/juliocezarcarneiro) · [Email](mailto:juliocezarcarneiro@outlook.com)
