@@ -1,7 +1,12 @@
 ,before,after
 rows,20,20
-columns,11,12
-missing_cells,25,2
+columns,11,13
+blank_cells,25,25
+values_hidden_by_footnotes,14,0
 duplicate_rows,0,0
-numeric_columns,2,7
-text_columns,9,5
+numeric_columns,2,9
+text_columns,9,4
+check_no_duplicate_rows,,pass
+check_no_negative_values,,pass
+check_numbers_are_numeric,,pass
+check_no_unexpected_blanks,,pass

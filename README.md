@@ -1,49 +1,10 @@
 # Data Cleaning Template
 
-A reusable pandas workflow that turns a messy table into analysis-ready data in 10 documented steps, and leaves a before/after quality report every time it runs.
+A reusable pandas workflow that turns a messy table into analysis-ready data, checks the result, and leaves a before and after quality report every time it runs.
 
 <sub>Python · pandas · Jupyter · Data Quality</sub>
 
 [Open the browser version](https://juliocezarcarneiro.github.io/data-cleaner/): drop in a CSV or Excel file and get a clean copy and a health check back. The file never leaves your computer.
-
----
-
-## Business problem
-
-Most analysis time goes into cleaning, and most cleaning is repeated from scratch. This template gives every new dataset the same, auditable sequence of checks, so results are faster to produce and easier to trust.
-
-## Approach
-
-The notebook `notebooks/data_cleaning_template.ipynb` runs these steps in order, each with a short explanation:
-
-1. Load the raw file and keep an untouched copy
-2. Inspect: shape, data types, missing values, duplicates, summary statistics
-3. Remove duplicate rows
-4. Standardize column names
-5. Clean monetary columns (strip `$` and `,`, convert to numbers)
-6. Handle missing values, with the reason for each choice written down
-7. Standardize text columns (whitespace, casing)
-8. Remove invalid values (negative amounts and rankings)
-9. Create derived columns
-10. Validate, write a before/after quality report, and export to CSV and Excel
-
-## Key findings (demo dataset)
-
-The demo uses a 20-row table of the highest-grossing concert tours, chosen because it has typical web-table problems: currency symbols, footnote markers and mixed types.
-
-| Metric | Before | After |
-|---|---:|---:|
-| Rows | 20 | 20 |
-| Missing cells | 25 | 2 |
-| Numeric columns | 2 | 7 |
-| Text columns | 9 | 5 |
-| Duplicate rows | 0 | 0 |
-
-![One run took missing cells from 25 to 2](images/story/missing-cells-before-after.png)
-
-The 2 remaining missing values are in `Actual_gross`, where the source value could not be read as a number. They are left blank on purpose rather than guessed, and flagged for review.
-
-The report is saved to [`reports/data_quality_summary.csv`](reports/data_quality_summary.csv).
 
 ## How to use it on your own data
 
@@ -51,33 +12,55 @@ The report is saved to [`reports/data_quality_summary.csv`](reports/data_quality
 git clone https://github.com/juliocezarcarneiro/data-cleaner.git
 cd data-cleaner
 pip install -r requirements.txt
-jupyter notebook notebooks/data_cleaning_template.ipynb
+python src/cleaning.py
 ```
 
-1. Put your raw file in `data/` and change `file_path` in the loading cell.
-2. Update the column lists in steps 4 to 8 (`money_cols`, `text_cols`, the rename list) to match your data.
-3. Write your own reason next to each missing-value rule.
-4. Run all cells. Check `reports/data_quality_summary.csv` before you use the output.
+1. Put your raw file in `data/raw/`.
+2. Edit `CONFIG` at the top of `src/cleaning.py`: file paths, column names, money and number columns, and which columns may be blank.
+3. Run it. The clean file goes to `data/processed/` and the report to `reports/data_quality_summary.csv`.
 
-Good practice: never overwrite `data/dirty-data-original.csv`; version cleaned outputs instead of replacing them.
+If a check fails, the run stops before saving, and the report shows which check failed. To see each step on screen, open `notebooks/data_cleaning_template.ipynb`, edit its settings cell and run all cells.
+
+## What it does
+
+1. Loads the raw file and keeps it untouched
+2. Removes duplicate rows
+3. Tidies hidden spaces in the headers and renames columns
+4. Removes footnote markers like `[2]` or `†` that hide real numbers
+5. Converts money and number columns, and tidies text
+6. Leaves real blanks blank and lists unexpected ones in a `needs_review` column, instead of guessing a value
+7. Removes rows with impossible values, like negative amounts
+8. Adds start and end year columns
+9. Runs checks: no duplicates, no negative values, numbers stored as numbers, no unexpected blanks
+
+## Demo result
+
+The demo is a 20 row table of the highest grossing concert tours, copied from Wikipedia, with typical web table problems.
+
+![One run recovered 14 values hidden by footnote markers](images/story/footnotes-before-after.png)
+
+| | Before | After |
+|---|---:|---:|
+| Values hidden by footnote markers | 14 | 0 |
+| Numeric columns | 2 | 9 |
+| Blank cells | 25 | 25 |
+
+The 25 blanks are tours that never reached a peak ranking. They are real gaps in the source, so they stay blank.
 
 ## Folder structure
 
 ```text
 data-cleaner/
 ├── data/
-│   ├── dirty-data-original.csv   # raw input (never edited)
-│   ├── cleaned_data.csv          # cleaned output
-│   └── cleaned_data.xlsx         # cleaned output for Excel users
-├── notebooks/
-│   └── data_cleaning_template.ipynb
-├── reports/
-│   └── data_quality_summary.csv  # before/after quality report
-├── docs/                         # browser version (GitHub Pages)
-│   ├── index.html
-│   ├── clean.js                  # the cleaning rules
-│   └── app.js
-└── index.html                    # sends the Pages address to docs/
+│   ├── raw/          # input, never edited
+│   └── processed/    # cleaned output
+├── src/
+│   └── cleaning.py   # the cleaning steps and settings
+├── notebooks/        # the same steps, one at a time
+├── reports/          # before and after quality report
+├── images/           # chart for this README
+├── docs/             # browser version on GitHub Pages
+└── index.html        # opens the browser version
 ```
 
 Demo data source: Wikipedia, "List of highest-grossing concert tours" (CC BY-SA).
