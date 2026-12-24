@@ -4,6 +4,8 @@ A reusable pandas workflow that turns a messy table into analysis-ready data in 
 
 <sub>Python · pandas · Jupyter · Data Quality</sub>
 
+[Open the browser version](https://juliocezarcarneiro.github.io/data-cleaner/): drop in a CSV or Excel file and get a clean copy and a health check back. The file never leaves your computer.
+
 ---
 
 ## Business problem
@@ -46,8 +48,8 @@ The report is saved to [`reports/data_quality_summary.csv`](reports/data_quality
 ## How to use it on your own data
 
 ```bash
-git clone https://github.com/juliocezarcarneiro/data-cleaning-template.git
-cd data-cleaning-template
+git clone https://github.com/juliocezarcarneiro/data-cleaner.git
+cd data-cleaner
 pip install -r requirements.txt
 jupyter notebook notebooks/data_cleaning_template.ipynb
 ```
@@ -62,15 +64,19 @@ Good practice: never overwrite `data/dirty-data-original.csv`; version cleaned o
 ## Folder structure
 
 ```text
-data-cleaning-template/
+data-cleaner/
 ├── data/
 │   ├── dirty-data-original.csv   # raw input (never edited)
 │   ├── cleaned_data.csv          # cleaned output
 │   └── cleaned_data.xlsx         # cleaned output for Excel users
 ├── notebooks/
 │   └── data_cleaning_template.ipynb
-└── reports/
-    └── data_quality_summary.csv  # before/after quality report
+├── reports/
+│   └── data_quality_summary.csv  # before/after quality report
+└── docs/                         # browser version (GitHub Pages)
+    ├── index.html
+    ├── clean.js                  # the cleaning rules
+    └── app.js
 ```
 
 Demo data source: Wikipedia, "List of highest-grossing concert tours" (CC BY-SA).

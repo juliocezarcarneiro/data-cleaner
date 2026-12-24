@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data cleaner · Julio Carneiro</title>
+<meta name="description" content="A free data cleaner. Drop in a CSV or Excel file and get a clean copy and a health check back. The file never leaves your computer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css?v=1">
+<link rel="stylesheet" href="cleaner.css?v=1">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <a class="name" href="https://github.com/juliocezarcarneiro">Julio Carneiro</a>
+    <a class="gh" href="https://github.com/juliocezarcarneiro/data-cleaner">View on GitHub</a>
+  </header>
+
+  <main>
+    <section class="intro">
+      <p class="eyebrow">Free tool for anyone with a messy spreadsheet</p>
+      <h1>Data cleaner</h1>
+      <p class="lede">Drop in a CSV or Excel file. You get a clean copy back, with tidy headers, one format per column and every blank flagged for review, plus a health check of each column.</p>
+      <p class="small">Your file never leaves your computer. All the cleaning happens in this browser tab, and nothing is uploaded or stored.</p>
+    </section>
+
+    <section class="drop" id="drop" tabindex="0" aria-label="Choose a CSV or Excel file">
+      <input type="file" id="file" accept=".csv,.tsv,.txt,.xlsx,.xls" hidden>
+      <p class="drop-main">Drop a CSV or Excel file here</p>
+      <p class="drop-sub">or <button type="button" class="link" id="choose">choose a file</button>, or <button type="button" class="link" id="sample">try a sample file</button></p>
+      <p class="drop-file" id="fileName"></p>
+    </section>
+
+    <section class="options">
+      <label><input type="checkbox" id="optDup" checked> Remove duplicate rows</label>
+      <label><input type="checkbox" id="optNotes" checked> Remove footnote markers like [1] and †</label>
+      <label><input type="checkbox" id="optFlag" checked> Add a Needs_review column for rows with blanks</label>
+      <span class="sheet" id="sheetWrap" hidden><label for="sheet">Sheet</label> <select id="sheet"></select></span>
+    </section>
+
+    <p class="error" id="error" role="alert"></p>
+
+    <section class="results" id="results" hidden>
+      <div class="summary" id="summary"></div>
+      <p class="story" id="story"></p>
+
+      <div class="downloads">
+        <button type="button" class="btn primary" id="dlXlsx">Download Excel</button>
+        <button type="button" class="btn" id="dlCsv">Download CSV</button>
+        <button type="button" class="btn" id="dlReport">Download health check</button>
+      </div>
+
+      <h2>Health check</h2>
+      <p class="small">One line per column of the cleaned file. Blanks are flagged, never filled in. Unreadable values are kept exactly as written so you can fix them at the source.</p>
+      <div class="scroll"><table class="report" id="report"></table></div>
+
+      <h2>Preview</h2>
+      <p class="small" id="previewNote"></p>
+      <div class="scroll"><table class="preview" id="preview"></table></div>
+    </section>
+
+    <section class="method">
+      <h2>What it does, in order</h2>
+      <ol class="steps">
+        <li><span>Quick fixes.</span> Trims stray spaces, removes footnote markers, tidies headers into one style such as Actual_gross, and drops empty rows, empty columns and exact duplicate rows.</li>
+        <li><span>Formats.</span> Reads each column and, when most values agree, puts them in one format: plain numbers for amounts and currency, and dates as year, month, day. Commas are read as thousands separators. Codes with leading zeros stay as text.</li>
+        <li><span>Missing values.</span> Counts the blanks in every column and flags each row that has one. Nothing is guessed or filled in.</li>
+        <li><span>Health check.</span> Lists each column's type, how many cells are filled and blank, distinct values, values that could not be read and numbers far outside the usual range.</li>
+        <li><span>Download.</span> The cleaned file as Excel or CSV, and the health check as its own file. The Excel file holds both on separate sheets.</li>
+      </ol>
+      <p>The same steps are written out in Python in this project's <a href="https://github.com/juliocezarcarneiro/data-cleaner">pandas template</a>, for files too large for a browser or for cleaning that runs on a schedule. The sample file is a table of the highest grossing concert tours from Wikipedia (CC BY-SA).</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Made by Julio Carneiro, a data analyst in Toronto. I help businesses turn messy data into clear decisions.</p>
+    <p class="links"><a href="https://github.com/juliocezarcarneiro">GitHub</a><a href="https://www.linkedin.com/in/juliocezarcarneiro/">LinkedIn</a><a href="https://juliocezarcarneiro.github.io/restaurant-margin-check/">Restaurant margin check</a><a href="https://juliocezarcarneiro.github.io/toronto-ttc-delays/">Toronto subway delay explorer</a></p>
+  </footer>
+</div>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+<script src="clean.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>
