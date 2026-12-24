@@ -73,10 +73,11 @@ data-cleaner/
 │   └── data_cleaning_template.ipynb
 ├── reports/
 │   └── data_quality_summary.csv  # before/after quality report
-└── docs/                         # browser version (GitHub Pages)
-    ├── index.html
-    ├── clean.js                  # the cleaning rules
-    └── app.js
+├── docs/                         # browser version (GitHub Pages)
+│   ├── index.html
+│   ├── clean.js                  # the cleaning rules
+│   └── app.js
+└── index.html                    # sends the Pages address to docs/
 ```
 
 Demo data source: Wikipedia, "List of highest-grossing concert tours" (CC BY-SA).
